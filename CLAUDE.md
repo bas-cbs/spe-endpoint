@@ -46,7 +46,7 @@ The test: Every changed line should trace directly to the user's request.
 
 This project is an open-source, community-driven desktop application for verifying digital data access permits issued by Health Data Access Bodies (HDABs) under the EHDS regulation. Always use the final Regulation numbering, not the draft-proposal numbering.
 
-The digital permit is a machine-readable, cryptographically signed JSON document (Ed25519) that authorises a health data user to process specific datasets in a Secure Processing Environment (SPE). This validator allows SPE Operators to independently verify the authenticity and current validity of a permit.
+The digital permit is a machine-readable, cryptographically signed JSON document (Ed25519) that authorises a health data user to process specific datasets in a Secure Processing Environment (SPE). SPE Endpoint allows SPE Operators to independently verify the authenticity and current validity of a permit.
 
 ### EHDS Legal Text
 

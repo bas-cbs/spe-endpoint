@@ -1,4 +1,4 @@
-# HDAB-NL Permit Validator
+# SPE Endpoint
 
 A cross-platform desktop application for verifying EHDS health data access permits issued by Health Data Access Bodies (HDABs). Built with Electron, React, and Vite.
 
@@ -47,7 +47,7 @@ npm run build:linux    # Linux
 
 ## Signature Verification
 
-The application verifies signatures using `@noble/ed25519`, matching the permit definition used by [open-daams](https://github.com/mdevalk/open-daams). The canonical payload (the object that is signed) covers: `permitNumber`, `version`, `applicationId`, `issuedAt`, `validFrom`, `validUntil`, and `issuerKid`. The permit document also carries a `status`, `revocationReason`, and `revocationAt` — these are set by the issuing HDAB but are **not** part of the signed payload, so this validator never trusts them; it always re-derives validity at runtime from `validUntil` and its own revocation registry.
+The application verifies signatures using `@noble/ed25519`, matching the permit definition used by [open-daams](https://github.com/mdevalk/open-daams). The canonical payload (the object that is signed) covers: `permitNumber`, `version`, `applicationId`, `issuedAt`, `validFrom`, `validUntil`, and `issuerKid`. The permit document also carries a `status`, `revocationReason`, and `revocationAt` — these are set by the issuing HDAB but are **not** part of the signed payload, so SPE Endpoint never trusts them; it always re-derives validity at runtime from `validUntil` and its own revocation registry.
 
 Public keys are fetched from a JWKS and cached in `localStorage` for one hour. If the fetch fails, a bundled copy of the open-daams public key is used as fallback.
 

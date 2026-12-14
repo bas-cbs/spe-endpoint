@@ -20,7 +20,7 @@ export default function AppShell({ children }) {
         <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
           <Shield size={22} color="var(--color-primary)" />
           <span style={{ fontWeight: 700, fontSize: 15, letterSpacing: '-0.01em' }}>
-            HDAB-NL Permit Validator
+            SPE Endpoint
           </span>
         </div>
       </header>
