@@ -1,7 +1,7 @@
 {
   "name": "ehdb-permit-validator",
   "version": "0.1.0",
-  "description": "Multi-platform EHDB digital permit validator for HDAB — SPE Operators, Data Holders, and Data Users",
+  "description": "Multi-platform EHDB digital permit validator for SPE Operators",
   "main": "electron/main.cjs",
   "scripts": {
     "dev": "concurrently -k \"vite\" \"wait-on http://localhost:5173 && electron .\"",

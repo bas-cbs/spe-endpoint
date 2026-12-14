@@ -4,20 +4,13 @@ A cross-platform desktop application for verifying EHDS health data access permi
 
 ## Overview
 
-Under the European Health Data Space (EHDS) regulation, HDABs issue digitally signed permits that authorise access to health data for secondary use. This application allows the three parties involved in a data access workflow to independently verify the authenticity and validity of a permit:
-
-| Role | Use |
-|---|---|
-| **SPE Operator** | Verify incoming permits before granting access to the Secure Processing Environment |
-| **Data Holder** | Confirm a valid permit before preparing and delivering datasets |
-| **Data User** | Check the status of their own permit and export or share it |
+Under the European Health Data Space (EHDS) regulation, HDABs issue digitally signed permits that authorise access to health data for secondary use. This application allows SPE Operators to independently verify the authenticity and validity of incoming permits before granting access to the Secure Processing Environment.
 
 ## Features
 
 - **Ed25519 signature verification** — cryptographically verifies the HDAB signature against a JWKS, with a bundled fallback key for offline use
 - **Permit lookup** — look up a permit by ID against the HDAB registry (mock)
 - **File upload** — load a permit directly from a `.json` file; the UI indicates whether the permit came from the registry or was uploaded locally
-- **Role-based views** — each role sees a tailored interface: SPE Operators get a permit dashboard, Data Holders get an access decision, Data Users see the full permit detail
 - **Forged permit detection** — if signature verification fails, the card overrides the permit's status and shows it as forged, regardless of its embedded `status` field
 - **Independent status derivation** — validity is always recomputed from `validUntil` and a locally-tracked revocation registry; the permit document's own `status`/`revocationAt` fields are informational only and never trusted
 - **Multi-platform builds** — packages for Windows (NSIS/MSI), macOS (DMG/PKG), and Linux (AppImage/DEB/RPM)
@@ -66,16 +59,12 @@ Public keys are fetched from a JWKS and cached in `localStorage` for one hour. I
 ├── schema/
 │   └── permit.schema.json    # JSON Schema for EHDS permits
 ├── src/
-│   ├── App.jsx               # Root component, routing, role selection
+│   ├── App.jsx               # Root component, routing
 │   ├── components/
-│   │   ├── PermitCard.jsx    # Permit detail card with signature banner and source badge
-│   │   ├── PermitLookup.jsx  # ID lookup + file upload
-│   │   └── RoleSelector.jsx  # Role picker screen
+│   │   └── PermitCard.jsx    # Permit detail card with signature banner and source badge
 │   ├── services/
 │   │   └── permitService.js  # Ed25519 verification, JWKS fetch, mock registry
 │   └── views/
-│       ├── DataHolderView.jsx
-│       ├── DataUserView.jsx
 │       └── SpeOperatorView.jsx
 └── package.json
 ```
